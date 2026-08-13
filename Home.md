@@ -28,8 +28,13 @@ utility under More; review is not a first-class state of every transaction.
 - Sentence-case labels use sans; mono is for aligned figures, dates, and codes.
 - Shared type and spacing tokens adapt at 880px, with a narrow refinement at
   520px. Do not create component-specific breakpoints casually.
-- Permanent hierarchy uses background surfaces and hairlines. Blur is reserved
-  for transient or sticky chrome such as sheets, the tab bar, and scroll edges.
+- Permanent hierarchy uses opaque background surfaces and hairlines. Shared
+  translucent material plus a scrim is reserved for chrome that actually floats
+  over content: sheets, menus, calendars, drawers, and the tab bar. Blur always
+  communicates z-axis position; it is never general card decoration.
+- Settings exposes preferences and account access, not storage engines,
+  connection health, duplicated task navigation, or obvious explanatory copy.
+  Sign out sits with identity and specialist API access starts collapsed.
 - One vertical scroll surface owns each page. Route changes reset to the top,
   and edge fades communicate whether content continues above or below.
 - Charts align with surrounding content, animate once when they enter the
@@ -44,6 +49,9 @@ The implementation follows Apple's official Human Interface Guidelines for
 [lists](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables),
 [scroll views](https://developer.apple.com/design/human-interface-guidelines/scroll-views),
 [sheets](https://developer.apple.com/design/human-interface-guidelines/sheets),
+[materials](https://developer.apple.com/design/human-interface-guidelines/materials),
+[settings](https://developer.apple.com/design/human-interface-guidelines/settings),
+[disclosure controls](https://developer.apple.com/design/human-interface-guidelines/disclosure-controls),
 [charts](https://developer.apple.com/design/human-interface-guidelines/charts),
 and [motion](https://developer.apple.com/design/human-interface-guidelines/motion).
 
