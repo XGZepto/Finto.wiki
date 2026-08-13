@@ -11,9 +11,10 @@ The compact navigation has five stable destinations: **Summary**, **Blotter**,
 utility under More; review is not a first-class state of every transaction.
 
 - Summary leads with month-to-date spend and a like-for-like comparison.
-- Blotter is a neutral, scannable ledger. Amount display options are separate
-  from filters. Transaction detail includes original statement data and
-  provenance under progressive disclosure.
+- Blotter is a neutral, scannable ledger. Compact amount display preferences
+  live in an Options sheet; desktop keeps them inline beside totals. Both stay
+  separate from filters. Transaction detail includes original statement data
+  and provenance under progressive disclosure.
 - Reports owns charts and analytical breakdowns.
 - Accounts moves from net worth to product groups to dedicated aggregate,
   account, and subaccount pages.
