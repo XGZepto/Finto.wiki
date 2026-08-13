@@ -1,1 +1,60 @@
-Welcome to the Finto wiki!
+# Finto product and design guide
+
+Finto is a private, evidence-first financial ledger. Its mobile experience is
+designed for quick daily understanding and occasional correction, while the
+desktop layout preserves denser analysis.
+
+## Information architecture
+
+The compact navigation has five stable destinations: **Summary**, **Blotter**,
+**Reports**, **Accounts**, and **More**. Matching suggestions are an occasional
+utility under More; review is not a first-class state of every transaction.
+
+- Summary leads with month-to-date spend and a like-for-like comparison.
+- Blotter is a neutral, scannable ledger. Amount display options are separate
+  from filters. Transaction detail includes original statement data and
+  provenance under progressive disclosure.
+- Reports owns charts and analytical breakdowns.
+- Accounts moves from net worth to product groups to dedicated aggregate,
+  account, and subaccount pages.
+- More contains settings and episodic tools without competing with daily paths.
+
+## Interface rules
+
+- Compact targets are at least 44px and the interface respects safe areas.
+- ISO code plus localized name identifies a currency; never repeat the same code
+  as secondary text and never use a national flag as a currency identity.
+- Sentence-case labels use sans; mono is for aligned figures, dates, and codes.
+- Shared type and spacing tokens adapt at 880px, with a narrow refinement at
+  520px. Do not create component-specific breakpoints casually.
+- Permanent hierarchy uses background surfaces and hairlines. Blur is reserved
+  for transient or sticky chrome such as sheets, the tab bar, and scroll edges.
+- One vertical scroll surface owns each page. Route changes reset to the top,
+  and edge fades communicate whether content continues above or below.
+- Charts align with surrounding content, animate once when they enter the
+  viewport, and render statically when Reduced Motion is enabled.
+- Green means money in or improvement; red means exceptional negative state.
+  Normal spending is neutral, and colour is never the only status signal.
+- Empty accounts show one concise state instead of a stack of empty charts.
+
+The implementation follows Apple's official Human Interface Guidelines for
+[layout](https://developer.apple.com/design/human-interface-guidelines/layout),
+[tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars),
+[lists](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables),
+[scroll views](https://developer.apple.com/design/human-interface-guidelines/scroll-views),
+[sheets](https://developer.apple.com/design/human-interface-guidelines/sheets),
+[charts](https://developer.apple.com/design/human-interface-guidelines/charts),
+and [motion](https://developer.apple.com/design/human-interface-guidelines/motion).
+
+## Verification and source of truth
+
+The canonical audit, screenshots, and acceptance matrix live in
+[`docs/design/MOBILE_UX.md`](https://github.com/XGZepto/Finto/blob/main/docs/design/MOBILE_UX.md).
+The implementation handoff is
+[`docs/design/HANDOFF.md`](https://github.com/XGZepto/Finto/blob/main/docs/design/HANDOFF.md).
+
+Run `npm --prefix web run capture:mobile` against the populated demo ledger to
+validate mobile/desktop overflow, touch targets, themes, selectors, navigation,
+scroll edges, account hierarchy, transaction data viewer, chart entry, and
+Reduced Motion behavior. The 2026 uplift is tracked in
+[pull request #2](https://github.com/XGZepto/Finto/pull/2).
