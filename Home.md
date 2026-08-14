@@ -45,7 +45,9 @@ utility under More; review is not a first-class state of every transaction.
   viewport, and render statically when Reduced Motion is enabled.
 - Reveal-on-entry charts use stable hidden and visible frames, avoiding a flash
   before intersection. Compact transaction detail uses detached Back and Edit
-  controls instead of a fixed title bar; desktop retains the dense drawer bar.
+  controls instead of a fixed title bar. Desktop retains one compact drawer row
+  with title, Edit, and Close aligned; the mobile Back control is never rendered
+  at the desktop breakpoint.
 - Green means money in or improvement; red means exceptional negative state.
   Normal spending is neutral, and colour is never the only status signal.
 - Empty accounts show one concise state instead of a stack of empty charts.
