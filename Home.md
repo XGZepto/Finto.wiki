@@ -28,19 +28,22 @@ utility under More; review is not a first-class state of every transaction.
 - Sentence-case labels use sans; mono is for aligned figures, dates, and codes.
 - Shared type and spacing tokens adapt at 880px, with a narrow refinement at
   520px. Do not create component-specific breakpoints casually.
-- Permanent hierarchy uses opaque background surfaces and hairlines. Shared
-  translucent material plus a scrim is reserved for chrome that actually floats
-  over content: sheets, menus, calendars, drawers, and the tab bar. Blur always
-  communicates z-axis position; it is never general card decoration.
+- Permanent hierarchy, including the tab bar, uses opaque background surfaces
+  and hairlines. Opening a sheet, calendar, picker, or drawer applies the shared
+  darkened and blurred scrim to the page below it. Translucent material may be
+  used inside that elevated layer for pinned headers or floating actions; blur
+  is never persistent page decoration.
 - Settings exposes preferences and account access, not storage engines,
   connection health, duplicated task navigation, or obvious explanatory copy.
   Sign out sits with identity and specialist API access starts collapsed.
 - One vertical scroll surface owns each page. Route changes reset to the top,
-  and edge fades communicate whether content continues above or below.
+  and a crisp one-pixel edge rule communicates whether content continues above
+  or below without suggesting an overlay.
 - Persistent navigation is excluded from route-transition snapshots. Modal
   surfaces own gestures that begin inside them and contain overscroll, so
   account, filter, category, currency, and date sheets scroll without invoking
-  page refresh. Single-choice rows use an unboxed trailing check.
+  page refresh, while pinch zoom remains available. Single-choice rows use an
+  unboxed trailing check.
 - Charts align with surrounding content, animate once when they enter the
   viewport, and render statically when Reduced Motion is enabled.
 - Reveal-on-entry charts use stable hidden and visible frames, avoiding a flash
@@ -74,5 +77,8 @@ The implementation handoff is
 Run `npm --prefix web run capture:mobile` against the populated demo ledger to
 validate mobile/desktop overflow, touch targets, themes, selectors, navigation,
 scroll edges, account hierarchy, transaction data viewer, chart entry, and
-Reduced Motion behavior. The 2026 uplift is tracked in
+Reduced Motion behavior. Run `npm --prefix web run capture:sanity` to capture
+every routable page and reachable interaction state at the canonical mobile and
+desktop viewports; its manifest also requires five visible mobile navigation
+destinations on every authenticated route. The 2026 uplift is tracked in
 [pull request #2](https://github.com/XGZepto/Finto/pull/2).
