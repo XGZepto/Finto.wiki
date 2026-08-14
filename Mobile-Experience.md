@@ -1,23 +1,22 @@
 # Mobile experience
 
-Finto's compact layout is a financial ledger shaped for a thumb, not a desktop
-table squeezed into 390 pixels. It keeps the square, data-dense visual thesis
-while using hierarchy, surface, and progressive disclosure to reduce chrome.
+Finto's compact layout is a thumb-scale financial ledger. It uses square,
+data-dense surfaces, clear hierarchy, and progressive disclosure.
 
 ## Product hierarchy
 
 - **Summary answers the daily question.** Month-to-date spend and its
   like-for-like comparison lead. Income, net, savings rate, and longer-range
   flow support it.
-- **Blotter is a ledger, not a review queue.** Merchant, category, and amount
-  form a consistent scan line. Only exceptional states get a marker. Matching
-  suggestions are an occasional utility in More, never a tab or ambient badge.
+- **Blotter supports rapid scanning.** Merchant, category, and amount form a
+  consistent line. Exceptional states get a marker. Matching suggestions are
+  available under More.
 - **Accounts owns financial position.** Net worth leads to consistently aligned
   institution rows. Products with multiple subaccounts have their own aggregate
   page; every subaccount and standalone account has a dedicated detail page.
   Those pages collect balance, transaction count, cardholders, top spending,
-  money flow, monthly outflow, structure, and recent activity without repeating
-  empty analytics.
+  money flow, monthly outflow, structure, and recent activity. Empty analytics
+  are omitted.
 - **Reports owns analysis.** Charts are placed beside the summary they explain,
   remain dense at both breakpoints, and reveal once when they enter the scroll
   viewport. Reduced Motion produces the complete static chart immediately.
@@ -29,54 +28,45 @@ while using hierarchy, surface, and progressive disclosure to reduce chrome.
 ## Interaction and visual rules
 
 - The five mobile tabs are stable top-level destinations: Summary, Blotter,
-  Reports, Accounts, and More. A tab navigates; it is not a status light or an
-  action shortcut.
+  Reports, Accounts, and More. Each tab opens a top-level destination.
 - Compact interactive targets are at least 44px. Selects and calendars become
   bottom sheets with a scrim, explicit close target, safe-area padding, search
   where useful, and keyboard dismissal.
 - A currency row contains two complementary facts: ISO code and localized name.
-  The selected checkmark communicates state; the code is not repeated as
-  secondary copy. On mobile, Converted/Native and reporting currency live in a
+  The selected checkmark communicates state. On mobile, Converted/Native and
+  reporting currency live in a
   compact **Options** sheet; on desktop they remain inline beside the totals.
   Both stay separate from transaction filters.
-- The app has one vertical page scroller. Subviews never inherit the previous
-  route's offset. Native scrolling needs no extra top or bottom border state.
-  Horizontal chart exploration is allowed inside the vertical page and uses an
-  explicit cue only where the chart is genuinely wider than its viewport.
-- Route snapshots are disabled for app navigation; changing pages never hides,
-  fades, or geometrically tweens the mobile tab bar or desktop sidebar. A sheet owns every
-  gesture that begins inside it, including downward movement at its top edge,
-  so pull-to-refresh remains a page-only action.
-- A single-choice selector uses one trailing check with no checkbox container.
+- The app has one vertical page scroller. Route changes reset its offset.
+  Wider charts include a horizontal exploration cue.
+- Route snapshots are disabled for app navigation. The mobile tab bar and
+  desktop sidebar retain stable geometry and opacity. A sheet owns every gesture
+  that begins inside it, including downward movement at its top edge.
+- A single-choice selector uses one trailing check.
   Select, filter, calendar, category, and account sheets scroll independently
-  and use contained overscroll so reaching an edge does not refresh the page;
-  pinch zoom remains available on every modal surface.
+  and use contained overscroll. Pinch zoom remains available on every modal surface.
 - Typography uses shared responsive tokens; labels are sentence case, figures
-  and codes use mono only when alignment carries meaning, and reading sizes step
-  up on compact screens. Spacing uses the shared scale; cards do not stretch to
-  match unrelated grid neighbors or retain empty desktop height on mobile.
+  and aligned codes use mono, and reading sizes step up on compact screens.
+  Spacing uses the shared scale. Card height follows its content.
 - `--bg`, `--panel`, `--panel-2`, and hairlines express permanent hierarchy.
   Persistent navigation is opaque. Backdrop blur belongs to an active modal
   relationship: opening a sheet, calendar, picker, or drawer applies the shared
   darkened and blurred scrim to the page below it. Translucent material may remain
-  inside that elevated surface for its pinned header or floating actions. Ordinary
-  content never blurs, so material continues to mean elevation instead of noise.
-- Settings contains user-controlled preferences and account access, not system
-  diagnostics or duplicate task links. Destructive session actions stay with
-  identity; specialist API access is collapsed until requested. Copy names the
-  control or state and does not explain an obvious effect back to the user.
+  inside that elevated surface for its pinned header or floating actions.
+  Theme-aware shadows apply to open overlays and detached controls. Light mode
+  uses 10–12% neutral ambient shadows.
+- Settings contains user-controlled preferences and account access. Destructive
+  session actions stay with identity; specialist API access is collapsed until
+  requested. Copy names the control or state.
 - Merchant/issuer marks use a real brand asset when one exists and a consistent
-  semantic fallback otherwise. Flags are not used for currencies: a currency is
-  not reliably identical to a country.
+  semantic fallback otherwise. Currency controls use ISO codes and localized names.
 - Ordinary spending is neutral. Green denotes money in or improvement; red is
-  reserved for exceptional negative state. Status also has text or shape, so
-  colour is never the only signal.
-- Motion is brief and purposeful, never blocks input, runs only on first entry,
-  and is disabled under `prefers-reduced-motion`.
+  reserved for exceptional negative state. Status combines colour with text or shape.
+- Motion is brief, runs on first entry, and is disabled under
+  `prefers-reduced-motion`.
 - Reveal-on-entry charts have a stable hidden first frame and an explicit visible
-  final frame; asynchronous layout can never flash a complete chart and then
-  remove it. Mobile transaction detail uses detached Back and Edit controls over
-  the surface instead of spending vertical space on a fixed top bar.
+  final frame. Mobile transaction detail places detached Back and Edit controls
+  over the surface.
 
 These choices follow Apple's official guidance on [layout](https://developer.apple.com/design/human-interface-guidelines/layout),
 [lists and tables](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables),
@@ -119,6 +109,7 @@ Published route and interaction evidence is indexed in the
 | Scroll surface | One native vertical page scroller; no decorative top/bottom edge chrome |
 | Chart behavior | Below-fold chart waits for intersection, animates on entry, and becomes static under Reduced Motion |
 | Material hierarchy | Every modal scrim is darkened and blurred; permanent navigation and content remain opaque |
+| Light elevation | Detached transaction controls, selectors, and calendars use low-opacity theme shadows; ordinary surfaces remain shadowless |
 | Settings relevance | No storage engine, connection status, workspace group, or duplicate Import link; API access starts collapsed |
 | Navigation continuity | Routed content and persistent navigation have no snapshot transition; 18 animation frames retain five visible tabs with stable geometry and opacity |
 | Sheet gesture ownership | Overflowing selector scrolls; contained gesture leaves pull-to-refresh at rest; pinch zoom remains enabled |
@@ -168,3 +159,7 @@ Published route and interaction evidence is indexed in the
 | 360px reports | 360px active filters | 360px accounts |
 |---|---|---|
 | ![Narrow reports](images/mobile/reports-narrow-after.png) | ![Narrow blotter filters](images/mobile/blotter-active-filters-narrow-after.png) | ![Narrow accounts](images/mobile/accounts-narrow-after.png) |
+
+| Light transaction | Light account selector | Light date sheet |
+|---|---|---|
+| ![Light transaction detail](images/mobile/blotter-transaction-light-after.png) | ![Light account selector](images/mobile/blotter-account-selector-light-after.png) | ![Light date sheet](images/mobile/blotter-date-sheet-light-after.png) |

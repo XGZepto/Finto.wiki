@@ -7,8 +7,7 @@ desktop layout preserves denser analysis.
 ## Information architecture
 
 The compact navigation has five stable destinations: **Summary**, **Blotter**,
-**Reports**, **Accounts**, and **More**. Matching suggestions are an occasional
-utility under More; review is not a first-class state of every transaction.
+**Reports**, **Accounts**, and **More**. Matching suggestions are available under More.
 
 - Summary leads with month-to-date spend and a like-for-like comparison.
 - Blotter is a neutral, scannable ledger. Compact amount display preferences
@@ -18,41 +17,36 @@ utility under More; review is not a first-class state of every transaction.
 - Reports owns charts and analytical breakdowns.
 - Accounts moves from net worth to product groups to dedicated aggregate,
   account, and subaccount pages.
-- More contains settings and episodic tools without competing with daily paths.
+- More contains settings and episodic tools.
 
 ## Interface rules
 
 - Compact targets are at least 44px and the interface respects safe areas.
-- ISO code plus localized name identifies a currency; never repeat the same code
-  as secondary text and never use a national flag as a currency identity.
+- Currency controls show an ISO code and localized name.
 - Sentence-case labels use sans; mono is for aligned figures, dates, and codes.
 - Shared type and spacing tokens adapt at 880px, with a narrow refinement at
-  520px. Do not create component-specific breakpoints casually.
+  520px. Components use these shared breakpoints.
 - Permanent hierarchy, including the tab bar, uses opaque background surfaces
   and hairlines. Opening a sheet, calendar, picker, or drawer applies the shared
   darkened and blurred scrim to the page below it. Translucent material may be
-  used inside that elevated layer for pinned headers or floating actions; blur
-  is never persistent page decoration.
-- Settings exposes preferences and account access, not storage engines,
-  connection health, duplicated task navigation, or obvious explanatory copy.
-  Sign out sits with identity and specialist API access starts collapsed.
+  used inside that elevated layer for pinned headers or floating actions.
+- Settings exposes preferences and account access. Sign out sits with identity,
+  and specialist API access starts collapsed.
 - One native vertical scroll surface owns each page. Route changes reset to the
   top; there is no decorative top/bottom scroll-edge state.
 - Route-transition snapshots are disabled. Modal
   surfaces own gestures that begin inside them and contain overscroll, so
-  account, filter, category, currency, and date sheets scroll without invoking
-  page refresh, while pinch zoom remains available. Single-choice rows use an
+  account, filter, category, currency, and date sheets scroll independently.
+  Pinch zoom remains available. Single-choice rows use an
   unboxed trailing check.
 - Charts align with surrounding content, animate once when they enter the
   viewport, and render statically when Reduced Motion is enabled.
-- Reveal-on-entry charts use stable hidden and visible frames, avoiding a flash
-  before intersection. Compact transaction detail uses detached Back and Edit
-  controls instead of a fixed title bar. Desktop retains one compact drawer row
-  with title, Edit, and Close aligned; the mobile Back control is never rendered
-  at the desktop breakpoint.
+- Reveal-on-entry charts use stable hidden and visible frames. Compact transaction
+  detail uses detached Back and Edit controls. Desktop uses one compact drawer
+  row with title, Edit, and Close aligned.
 - Green means money in or improvement; red means exceptional negative state.
-  Normal spending is neutral, and colour is never the only status signal.
-- Empty accounts show one concise state instead of a stack of empty charts.
+  Normal spending is neutral. Status combines colour with text or shape.
+- Empty accounts show one concise state.
 
 The implementation follows Apple's official Human Interface Guidelines for
 [layout](https://developer.apple.com/design/human-interface-guidelines/layout),
@@ -78,7 +72,7 @@ and [motion](https://developer.apple.com/design/human-interface-guidelines/motio
 
 Run `npm --prefix web run capture:mobile` against the populated demo ledger to
 validate mobile/desktop overflow, touch targets, themes, selectors, navigation,
-scroll edges, account hierarchy, transaction data viewer, chart entry, and
+scroll surfaces, account hierarchy, transaction data viewer, chart entry, and
 Reduced Motion behavior. Run `npm --prefix web run capture:sanity` to capture
 every routable page and reachable interaction state at the canonical mobile and
 desktop viewports; its manifest also requires five visible mobile navigation
