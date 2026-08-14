@@ -148,3 +148,32 @@ vercel deploy --prod
 Static assets are cached by Vercel. API routes set their own response caching
 policy. The service worker is served with revalidation so client updates are
 not held behind a stale worker script.
+
+### Tagged releases
+
+Pushing a semantic version tag in the form `vMAJOR.MINOR.PATCH` runs the
+`Release production` GitHub Actions workflow. The workflow checks out the
+tagged commit, pulls the Vercel production environment, and runs Vercel's remote
+production build. A successful deployment is assigned to
+`https://finto.zepto.page`.
+
+The repository must define these GitHub Actions secrets:
+
+- `VERCEL_TOKEN`
+- `VERCEL_ORG_ID`
+- `VERCEL_PROJECT_ID`
+
+Prepare the application versions and `CHANGELOG.md` on `main`, merge the release
+PR, then publish the tag and GitHub release:
+
+```bash
+git switch main
+git pull --ff-only
+git tag v0.3.0
+git push origin v0.3.0
+gh release create v0.3.0 --generate-notes --verify-tag
+```
+
+Confirm that the `Release production` run succeeded and that
+`GET https://finto.zepto.page/api/health` returns HTTP 200. A failed workflow
+does not replace the current production alias.
