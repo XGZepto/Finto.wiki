@@ -37,8 +37,15 @@ utility under More; review is not a first-class state of every transaction.
   Sign out sits with identity and specialist API access starts collapsed.
 - One vertical scroll surface owns each page. Route changes reset to the top,
   and edge fades communicate whether content continues above or below.
+- Persistent navigation is excluded from route-transition snapshots. Modal
+  surfaces own gestures that begin inside them and contain overscroll, so
+  account, filter, category, currency, and date sheets scroll without invoking
+  page refresh. Single-choice rows use an unboxed trailing check.
 - Charts align with surrounding content, animate once when they enter the
   viewport, and render statically when Reduced Motion is enabled.
+- Reveal-on-entry charts use stable hidden and visible frames, avoiding a flash
+  before intersection. Compact transaction detail uses detached Back and Edit
+  controls instead of a fixed title bar; desktop retains the dense drawer bar.
 - Green means money in or improvement; red means exceptional negative state.
   Normal spending is neutral, and colour is never the only status signal.
 - Empty accounts show one concise state instead of a stack of empty charts.
