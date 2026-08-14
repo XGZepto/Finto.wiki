@@ -36,10 +36,9 @@ utility under More; review is not a first-class state of every transaction.
 - Settings exposes preferences and account access, not storage engines,
   connection health, duplicated task navigation, or obvious explanatory copy.
   Sign out sits with identity and specialist API access starts collapsed.
-- One vertical scroll surface owns each page. Route changes reset to the top,
-  and a crisp one-pixel edge rule communicates whether content continues above
-  or below without suggesting an overlay.
-- Persistent navigation is excluded from route-transition snapshots. Modal
+- One native vertical scroll surface owns each page. Route changes reset to the
+  top; there is no decorative top/bottom scroll-edge state.
+- Route-transition snapshots are disabled. Modal
   surfaces own gestures that begin inside them and contain overscroll, so
   account, filter, category, currency, and date sheets scroll without invoking
   page refresh, while pinch zoom remains available. Single-choice rows use an

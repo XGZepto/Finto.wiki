@@ -38,3 +38,14 @@ the populated demo ledger. Generated captures stay local under
 
 The machine-readable capture inventory is stored with the evidence at
 [`images/sanity/manifest.json`](images/sanity/manifest.json).
+
+## Narrow Android regressions
+
+The focused mobile suite also runs at 360×800, matching the field captures that
+exposed dense-filter, account-row, and report-total failures. It asserts stable
+five-tab navigation throughout routing, compact active-filter presentation,
+non-overlapping report figures, and single-line account metadata.
+
+| Reports | Active filters | Accounts |
+|---|---|---|
+| ![360px reports](images/mobile/reports-narrow-after.png) | ![360px active filters](images/mobile/blotter-active-filters-narrow-after.png) | ![360px accounts](images/mobile/accounts-narrow-after.png) |

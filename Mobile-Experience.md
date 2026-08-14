@@ -40,12 +40,11 @@ while using hierarchy, surface, and progressive disclosure to reduce chrome.
   compact **Options** sheet; on desktop they remain inline beside the totals.
   Both stay separate from transaction filters.
 - The app has one vertical page scroller. Subviews never inherit the previous
-  route's offset. A one-pixel scroll-edge rule communicates that content continues
-  and disappears exactly at the top or bottom without implying a floating layer.
-  Horizontal chart exploration is
-  allowed inside the vertical page and uses an explicit cue.
-- Persistent navigation is excluded from route snapshots; changing pages never
-  hides or fades the mobile tab bar or desktop sidebar. A sheet owns every
+  route's offset. Native scrolling needs no extra top or bottom border state.
+  Horizontal chart exploration is allowed inside the vertical page and uses an
+  explicit cue only where the chart is genuinely wider than its viewport.
+- Route snapshots are disabled for app navigation; changing pages never hides,
+  fades, or geometrically tweens the mobile tab bar or desktop sidebar. A sheet owns every
   gesture that begins inside it, including downward movement at its top edge,
   so pull-to-refresh remains a page-only action.
 - A single-choice selector uses one trailing check with no checkbox container.
@@ -109,6 +108,7 @@ Published route and interaction evidence is indexed in the
 | Concern | Automated evidence |
 |---|---|
 | Mobile sizing | Every core route at 390×844 @2x; no page overflow; every visible control ≥44px |
+| Narrow Android sizing | Field regressions at 360×800: report totals do not collide, active filters remain compact, and account rows do not truncate redundant metadata |
 | Desktop preservation | Core, settings, group, and account detail routes at 1280×800; no horizontal overflow |
 | Theme hierarchy | Summary, Accounts, and Settings captured in both dark and light themes |
 | Selector quality | Sheet owns viewport bottom; has search, names, one code occurrence, selected mark, and dismiss target |
@@ -116,11 +116,11 @@ Published route and interaction evidence is indexed in the
 | Ledger semantics | No review progress or completion chrome; filters and amount display remain separate |
 | Detail/data viewer | Full-screen mobile transaction detail, currency, 44px back target, statement-data disclosure, and no overflow |
 | Account symmetry | Standalone and grouped headers differ by no more than 1px; group, subaccount, and standalone detail pages are exercised |
-| Scroll feedback | Top/bottom edge state is asserted at both extremes; the cue is one pixel with no blur |
+| Scroll surface | One native vertical page scroller; no decorative top/bottom edge chrome |
 | Chart behavior | Below-fold chart waits for intersection, animates on entry, and becomes static under Reduced Motion |
-| Material hierarchy | Every modal scrim is darkened and blurred; permanent navigation, scroll edges, and content remain opaque |
+| Material hierarchy | Every modal scrim is darkened and blurred; permanent navigation and content remain opaque |
 | Settings relevance | No storage engine, connection status, workspace group, or duplicate Import link; API access starts collapsed |
-| Navigation continuity | Root and persistent navigation opt out of route snapshots; only routed content has a transition name |
+| Navigation continuity | Routed content and persistent navigation have no snapshot transition; 18 animation frames retain five visible tabs with stable geometry and opacity |
 | Sheet gesture ownership | Overflowing selector scrolls; contained gesture leaves pull-to-refresh at rest; pinch zoom remains enabled |
 | Selector semantics | Selected single-choice row has an unboxed trailing check |
 | Chart stability | Donut is hidden before intersection and completes to visible on reveal |
@@ -164,3 +164,7 @@ Published route and interaction evidence is indexed in the
 | Light mobile | Desktop accounts |
 |---|---|
 | ![Light accounts](images/mobile/accounts-light-after.png) | ![Desktop accounts](images/mobile/accounts-desktop-after.png) |
+
+| 360px reports | 360px active filters | 360px accounts |
+|---|---|---|
+| ![Narrow reports](images/mobile/reports-narrow-after.png) | ![Narrow blotter filters](images/mobile/blotter-active-filters-narrow-after.png) | ![Narrow accounts](images/mobile/accounts-narrow-after.png) |
