@@ -58,15 +58,20 @@ level security.
 |---|---|
 | `/api/summary` | Aggregated positions, flow, and freshness data |
 | `/api/accounts` | Products, subaccounts, positions, and account detail |
-| `/api/transactions` | Ledger rows, filters, details, and edits |
+| `/api/transactions` | Ledger rows, exact-month and range filters, details, and edits |
 | `/api/imports` | Statement import status and history |
 | `/api/review` | Duplicate and transfer review queues |
 | `/api/installments` | Instalment plans and payment state |
-| `/api/investments` | Position snapshots and holdings |
+| `/api/investments` | Position snapshots, holdings, and dated scheme or member-account history |
 | `/api/integrity` | Reconciliation and structural checks |
 
 The generated OpenAPI document is available at `/openapi.json` when the API is
 running.
+
+`GET /api/transactions` accepts repeated `months=YYYY-MM` parameters for an
+exact, potentially non-contiguous month set. `GET /api/investments/history`
+accepts `scheme` and optional `account_id`; points are ordered by valuation date
+and retain integer minor-unit money values.
 
 ## Transaction review and suggestions
 

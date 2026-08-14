@@ -16,10 +16,14 @@ data-dense surfaces, clear hierarchy, and progressive disclosure.
   page; every subaccount and standalone account has a dedicated detail page.
   Those pages collect balance, transaction count, cardholders, top spending,
   money flow, monthly outflow, structure, and recent activity. Empty analytics
-  are omitted.
+  are omitted. Investment products open an investment-specific view with dated
+  value history, previous-valuation change, member accounts, and fund allocation.
 - **Reports owns analysis.** Charts are placed beside the summary they explain,
   remain dense at both breakpoints, and reveal once when they enter the scroll
-  viewport. Reduced Motion produces the complete static chart immediately.
+  viewport. The selected period supplies the default aggregate breakdown. Month
+  bars support multi-selection and recalculate every total, breakdown, and
+  drill-down for the exact selected month set. Reduced Motion produces the
+  complete static chart immediately.
 - **Transaction detail is a page on mobile.** Merchant and booked amount lead;
   native charge and exchange rate stay adjacent. Editable annotations follow
   the ordinary facts. Original statement fields and provenance remain available
@@ -38,7 +42,6 @@ data-dense surfaces, clear hierarchy, and progressive disclosure.
   compact **Options** sheet; on desktop they remain inline beside the totals.
   Both stay separate from transaction filters.
 - The app has one vertical page scroller. Route changes reset its offset.
-  Wider charts include a horizontal exploration cue.
 - Route snapshots are disabled for app navigation. The mobile tab bar and
   desktop sidebar retain stable geometry and opacity. A sheet owns every gesture
   that begins inside it, including downward movement at its top edge.
@@ -47,7 +50,8 @@ data-dense surfaces, clear hierarchy, and progressive disclosure.
   and use contained overscroll. Pinch zoom remains available on every modal surface.
 - Typography uses shared responsive tokens; labels are sentence case, figures
   and aligned codes use mono, and reading sizes step up on compact screens.
-  Spacing uses the shared scale. Card height follows its content.
+  Spacing uses the shared scale. Card height follows its content. Mobile account
+  heroes and account groups use the same page gutters.
 - `--bg`, `--panel`, `--panel-2`, and hairlines express permanent hierarchy.
   Persistent navigation is opaque. Backdrop blur belongs to an active modal
   relationship: opening a sheet, calendar, picker, or drawer applies the shared
@@ -108,6 +112,8 @@ Published route and interaction evidence is indexed in the
 | Account symmetry | Standalone and grouped headers differ by no more than 1px; group, subaccount, and standalone detail pages are exercised |
 | Scroll surface | One native vertical page scroller; no decorative top/bottom edge chrome |
 | Chart behavior | Below-fold chart waits for intersection, animates on entry, and becomes static under Reduced Motion |
+| Report selection | Month bars support multiple selected months; totals, category breakdown, and blotter drill-down use the same exact set |
+| Investment history | Investment groups and member accounts open dated valuation charts with previous-valuation change and allocation detail |
 | Material hierarchy | Every modal scrim is darkened and blurred; permanent navigation and content remain opaque |
 | Light elevation | Detached transaction controls, selectors, and calendars use low-opacity theme shadows; ordinary surfaces remain shadowless |
 | Settings relevance | No storage engine, connection status, workspace group, or duplicate Import link; API access starts collapsed |
@@ -134,7 +140,7 @@ Published route and interaction evidence is indexed in the
 
 | Accounts overview | Product aggregate |
 |---|---|
-| ![Accounts](images/mobile/accounts-after.png) | ![Account group](images/mobile/account-group-after.png) |
+| ![Accounts](images/mobile/accounts-inset-groups.png) | ![Account group](images/mobile/account-group-after.png) |
 
 | Standalone account | Subaccount |
 |---|---|
@@ -143,6 +149,14 @@ Published route and interaction evidence is indexed in the
 | Reports chart entry | Settings |
 |---|---|
 | ![Reports flow](images/mobile/reports-flow-after.png) | ![Settings](images/mobile/settings-after.png) |
+
+| Multi-month report | Investment history |
+|---|---|
+| ![Selected report months](images/mobile/reports-month-selection.png) | ![Investment valuation history](images/mobile/investments-history.png) |
+
+| Desktop multi-month report | Desktop investment history |
+|---|---|
+| ![Desktop selected report months](images/desktop/reports-month-selection.png) | ![Desktop investment valuation history](images/desktop/investments-history.png) |
 
 | Advanced settings | Light settings |
 |---|---|

@@ -33,6 +33,8 @@ the populated demo ledger. Generated captures stay local under
 | Transaction viewer | [detail](images/sanity/mobile/blotter-transaction-detail.png), [edit](images/sanity/mobile/blotter-transaction-edit.png), [statement data](images/sanity/mobile/blotter-statement-data.png), [desktop detail](images/sanity/desktop/blotter-transaction-detail.png) |
 | Account hierarchy | [group](images/sanity/mobile/account-group.png), [subaccount](images/sanity/mobile/account-subaccount.png), [standalone](images/sanity/mobile/account-standalone.png) |
 | Analytics controls | [report options](images/sanity/mobile/reports-options.png), [timeline amount](images/sanity/mobile/timeline-amount-mode.png), [timeline dimension](images/sanity/mobile/timeline-dimension-selector.png) |
+| Report month selection | [mobile multi-select](images/mobile/reports-month-selection.png), [desktop multi-select](images/desktop/reports-month-selection.png) |
+| Investment hierarchy | [mobile valuation history](images/mobile/investments-history.png), [desktop valuation history](images/desktop/investments-history.png) |
 | Import and integrity | [institution selector](images/sanity/mobile/import-institution-selector.png), [all instalments](images/sanity/mobile/instalments-all.png), [all integrity periods](images/sanity/mobile/integrity-all-periods.png) |
 | Settings | [API access](images/sanity/mobile/settings-api-access.png), [theme selector](images/sanity/mobile/settings-theme-selector.png) |
 
