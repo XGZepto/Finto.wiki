@@ -177,3 +177,32 @@ gh release create v0.3.0 --generate-notes --verify-tag
 Confirm that the `Release production` run succeeded and that
 `GET https://finto.zepto.page/api/health` returns HTTP 200. A failed workflow
 does not replace the current production alias.
+
+### Public demo
+
+Every push to `main` runs the `Deploy demo` workflow and publishes the merged
+commit to `https://finto-demo.vercel.app`. The workflow uses the separate
+`cimu/finto-demo` Vercel project and verifies its health, public login, and
+seeded accounts before completing.
+
+The project shares the managed PostgreSQL service while keeping all demo tables
+inside the `finto_demo` schema. Finto uses Vercel's deployment ID and a
+PostgreSQL advisory lock to regenerate the invented ledger exactly once for
+each deployment. The public `demo` user receives viewer access to every seeded
+account, and the demo middleware rejects its write requests.
+
+Public login:
+
+- Username: `demo`
+- Password: `finto-demo-2026`
+
+Demo project environment variables:
+
+- `PGOPTIONS`: `-c search_path=finto_demo`
+- `FINTO_DEMO_SEED`: `1`
+- `FINTO_DEMO_SCHEMA`: `finto_demo`
+- `FINTO_DEMO_READ_ONLY`: `1`
+
+Owner and session credentials remain sensitive Vercel values. GitHub Actions
+requires `VERCEL_DEMO_PROJECT_ID` and `FINTO_DEMO_PASSWORD` in addition to the
+shared Vercel deployment secrets.
