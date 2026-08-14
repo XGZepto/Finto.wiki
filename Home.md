@@ -67,12 +67,15 @@ The implementation follows Apple's official Human Interface Guidelines for
 [charts](https://developer.apple.com/design/human-interface-guidelines/charts),
 and [motion](https://developer.apple.com/design/human-interface-guidelines/motion).
 
-## Verification and source of truth
+## Documentation
 
-The canonical audit, screenshots, and acceptance matrix live in
-[`docs/design/MOBILE_UX.md`](https://github.com/XGZepto/Finto/blob/main/docs/design/MOBILE_UX.md).
-The implementation handoff is
-[`docs/design/HANDOFF.md`](https://github.com/XGZepto/Finto/blob/main/docs/design/HANDOFF.md).
+- [Mobile experience](https://github.com/XGZepto/Finto/wiki/Mobile-Experience) — product hierarchy, interaction rules, acceptance matrix, and screenshot gallery
+- [Responsive sanity gallery](https://github.com/XGZepto/Finto/wiki/Responsive-Sanity) — route and interaction evidence at mobile and desktop viewports
+- [Operations](https://github.com/XGZepto/Finto/wiki/Operations) — environments, users, maintenance, backup, and deployment
+- [API](https://github.com/XGZepto/Finto/wiki/API) — authentication, API keys, access control, and routes
+- [Statement formats](https://github.com/XGZepto/Finto/wiki/Statement-Formats) — adding parsers and PDF templates
+
+## Verification
 
 Run `npm --prefix web run capture:mobile` against the populated demo ledger to
 validate mobile/desktop overflow, touch targets, themes, selectors, navigation,
@@ -80,5 +83,7 @@ scroll edges, account hierarchy, transaction data viewer, chart entry, and
 Reduced Motion behavior. Run `npm --prefix web run capture:sanity` to capture
 every routable page and reachable interaction state at the canonical mobile and
 desktop viewports; its manifest also requires five visible mobile navigation
-destinations on every authenticated route. The 2026 uplift is tracked in
+destinations on every authenticated route. Generated captures stay in the
+ignored `.artifacts/design` directory until selected evidence is published to
+this wiki. The 2026 uplift is tracked in
 [pull request #2](https://github.com/XGZepto/Finto/pull/2).
