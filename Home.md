@@ -21,7 +21,8 @@ under **Money**. The sidebar footer **More** remains the tools overflow.
   and provenance under progressive disclosure.
 - Reports owns charts and analytical breakdowns.
 - Accounts moves from net worth to product groups to dedicated aggregate,
-  account, and subaccount pages.
+  account, and subaccount pages. The snapshot includes a net-worth time series
+  when enough history exists.
 - Ask answers ledger questions with structured text and an analysis-scope card.
 - More contains settings and episodic tools.
 
@@ -29,7 +30,8 @@ under **Money**. The sidebar footer **More** remains the tools overflow.
 
 - Shared controls use one height token: 36px on desktop and 44px at the 880px
   compact breakpoint. Compact targets remain at least 44px and the interface
-  respects safe areas.
+  respects safe areas. Failed page loads show an error banner instead of an
+  empty shell.
 - Desktop select and date menus render on a root overlay host, sized to the
   trigger and capped at 360px, so the blotter scroll pane cannot clip them and
   Account search cannot stretch across the viewport.

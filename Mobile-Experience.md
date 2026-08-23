@@ -12,7 +12,8 @@ data-dense surfaces, clear hierarchy, and progressive disclosure.
   consistent line. Exceptional states get a marker. Matching suggestions are
   available under More.
 - **Accounts owns financial position.** Net worth leads to consistently aligned
-  institution rows. Products with multiple subaccounts have their own aggregate
+  institution rows. A net-worth time series sits under the snapshot when more
+  than one point exists. Products with multiple subaccounts have their own aggregate
   page; every subaccount and standalone account has a dedicated detail page.
   Those pages collect balance, transaction count, cardholders, top spending,
   money flow, monthly outflow, structure, and recent activity. Empty analytics
@@ -42,7 +43,9 @@ data-dense surfaces, clear hierarchy, and progressive disclosure.
   `--touch-h` under 880px). Selects and calendars become bottom sheets with a
   scrim, explicit close target, safe-area padding, search where useful, and
   keyboard dismissal. On desktop those menus render on a root overlay host,
-  sized to the trigger and capped at 360px.
+  sized to the trigger and capped at 360px. A failed page load shows an error
+  banner instead of an empty shell. The compact filter bar stays sticky and
+  keeps a chip row of active filters.
 - A currency row contains two complementary facts: ISO code and localized name.
   The selected checkmark communicates state. On mobile, Converted/Native and
   reporting currency live in a
