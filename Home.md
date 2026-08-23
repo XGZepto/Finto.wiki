@@ -7,9 +7,14 @@ desktop layout preserves denser analysis.
 ## Information architecture
 
 The compact navigation has five stable destinations: **Summary**, **Blotter**,
-**Reports**, **Accounts**, and **More**. Matching suggestions are available under More.
+**Reports**, **Accounts**, and **More**. Matching suggestions, Recurring, and
+Ask are available under More.
+
+Desktop groups Recurring and Ask with Summary, Blotter, Reports, and Accounts
+under **Money**. The sidebar footer **More** remains the tools overflow.
 
 - Summary leads with month-to-date spend and a like-for-like comparison.
+  Clicking a flow month opens the blotter for that month.
 - Blotter is a neutral, scannable ledger. Compact amount display preferences
   live in an Options sheet; desktop keeps them inline beside totals. Both stay
   separate from filters. Transaction detail includes original statement data
@@ -17,11 +22,17 @@ The compact navigation has five stable destinations: **Summary**, **Blotter**,
 - Reports owns charts and analytical breakdowns.
 - Accounts moves from net worth to product groups to dedicated aggregate,
   account, and subaccount pages.
+- Ask answers ledger questions with structured text and an analysis-scope card.
 - More contains settings and episodic tools.
 
 ## Interface rules
 
-- Compact targets are at least 44px and the interface respects safe areas.
+- Shared controls use one height token: 36px on desktop and 44px at the 880px
+  compact breakpoint. Compact targets remain at least 44px and the interface
+  respects safe areas.
+- Desktop select and date menus render on a root overlay host, sized to the
+  trigger and capped at 360px, so the blotter scroll pane cannot clip them and
+  Account search cannot stretch across the viewport.
 - Currency controls show an ISO code and localized name.
 - Sentence-case labels use sans; mono is for aligned figures, dates, and codes.
 - Shared type and spacing tokens adapt at 880px, with a narrow refinement at

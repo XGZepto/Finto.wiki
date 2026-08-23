@@ -4,6 +4,11 @@ The visual suite captures each product route at 390×844 and 1440×960 against
 the populated demo ledger. Generated captures stay local under
 `.artifacts/design`; selected evidence is published here deliberately.
 
+Desktop select and date menus must stay trigger-width (capped at 360px) on the
+root overlay host. Compact controls must measure 44px; desktop controls 36px.
+Ask answers render as structured text with an analysis-scope card, not raw
+Markdown or prompt-cache badges.
+
 ## Route coverage
 
 | Route | Mobile | Desktop |

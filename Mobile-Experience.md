@@ -7,7 +7,7 @@ data-dense surfaces, clear hierarchy, and progressive disclosure.
 
 - **Summary answers the daily question.** Month-to-date spend and its
   like-for-like comparison lead. Income, net, savings rate, and longer-range
-  flow support it.
+  flow support it. Clicking a flow month opens the blotter for that month.
 - **Blotter supports rapid scanning.** Merchant, category, and amount form a
   consistent line. Exceptional states get a marker. Matching suggestions are
   available under More.
@@ -24,6 +24,10 @@ data-dense surfaces, clear hierarchy, and progressive disclosure.
   bars support multi-selection and recalculate every total, breakdown, and
   drill-down for the exact selected month set. Reduced Motion produces the
   complete static chart immediately.
+- **Ask answers ledger questions.** The reply is structured text with an
+  analysis-scope card. Figures come from SQL tools; repeat questions reuse a
+  stored answer until the ledger revision changes. On a phone, Ask lives under
+  More.
 - **Transaction detail is a page on mobile.** Merchant and booked amount lead;
   native charge and exchange rate stay adjacent. Editable annotations follow
   the ordinary facts. Original statement fields and provenance remain available
@@ -32,10 +36,13 @@ data-dense surfaces, clear hierarchy, and progressive disclosure.
 ## Interaction and visual rules
 
 - The five mobile tabs are stable top-level destinations: Summary, Blotter,
-  Reports, Accounts, and More. Each tab opens a top-level destination.
-- Compact interactive targets are at least 44px. Selects and calendars become
-  bottom sheets with a scrim, explicit close target, safe-area padding, search
-  where useful, and keyboard dismissal.
+  Reports, Accounts, and More. Recurring and Ask stay under More on a phone.
+  Each tab opens a top-level destination.
+- Compact interactive targets are at least 44px (`--control-h` follows
+  `--touch-h` under 880px). Selects and calendars become bottom sheets with a
+  scrim, explicit close target, safe-area padding, search where useful, and
+  keyboard dismissal. On desktop those menus render on a root overlay host,
+  sized to the trigger and capped at 360px.
 - A currency row contains two complementary facts: ISO code and localized name.
   The selected checkmark communicates state. On mobile, Converted/Native and
   reporting currency live in a

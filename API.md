@@ -64,9 +64,17 @@ level security.
 | `/api/installments` | Instalment plans and payment state |
 | `/api/investments` | Position snapshots, holdings, and dated scheme or member-account history |
 | `/api/integrity` | Reconciliation and structural checks |
+| `/api/query` | Read-only Ask analysis |
 
 The generated OpenAPI document is available at `/openapi.json` when the API is
 running.
+
+`POST /api/query` accepts `{ "question": "...", "convert_to": "HKD" }`. The
+model may call allowlisted reporting tools; it cannot issue SQL or write the
+ledger. A successful body includes `answer`, `tools`, `model`, and `cached`.
+`cached` is true when the same question, reporting currency, and ledger
+revision already have a stored answer. `GET /api/query/context` returns the
+vocabulary the tools may use.
 
 `GET /api/transactions` accepts repeated `months=YYYY-MM` parameters for an
 exact, potentially non-contiguous month set. `GET /api/investments/history`

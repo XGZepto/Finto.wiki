@@ -19,6 +19,17 @@
 Keep production values in the deployment environment. Do not commit `.env`
 files.
 
+Classification and Ask default to Claude Haiku 4.5
+(`claude-haiku-4-5-20251001`). Schema init rewrites an existing
+`llm_agent_model` of `claude-sonnet-5` to that Haiku default; any other
+explicit model is left alone.
+
+Ask (`POST /api/query`) reuses a complete answer while the authenticated user's
+ledger revision is unchanged: transaction count and latest `updated_at`,
+balance assertions, FX rates, and `finto.user_id`. A ledger write busts that
+cache. Prompt-prefix caching remains separate and covers tool definitions,
+system instructions, and vocabulary.
+
 ## Schema
 
 Initialize an empty database through the application:
